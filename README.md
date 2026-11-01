@@ -21,20 +21,13 @@
 
 ## 往後修改及自動部署
 
-本 GitHub 儲存庫是主要原始碼來源。往後修改 `dist/`，同步更新相關題庫、圖片和讀音，完成檢查後提交至 `main`。`.github/workflows/pages.yml` 會先執行檢查，通過後將 `dist/` 自動部署到上述固定網址。不要另建遊戲連結。
+本 GitHub 儲存庫是唯一的遊戲原始碼及素材來源。依教師最新要求，往後直接透過 GitHub 網頁或 GitHub API 修改遠端檔案，提交到 `main`，不在教師的電腦建立 checkout、下載遊戲素材、啟動預覽伺服器或執行遊戲建置。同步更新相關題庫、圖片和讀音，讓 GitHub Actions 在雲端執行檢查及部署。`.github/workflows/pages.yml` 通過後會自動更新上述固定網址；必須確認部署成功及正式網址正常。保留同一個專案和連結，不另建網站，也不 force-push。
 
-## 本機運行
+## GitHub 雲端檢查
 
-需要 Node.js 22 或以上及 Python 3；遊戲執行及檢查不需 npm 套件；匯出單檔 HTML 才需要匯出工具依賴。
+`dist/` 是可直接在 GitHub 修改的 HTML/CSS/JavaScript 和素材。提交後，GitHub Actions 會執行 `npm run check`，由 `check.mjs` 及 `check-navigation-train.mjs` 驗證題庫、唯一答案、句子互不重複、跳題、分數、拖放交換、標點、讀音與 16 幀素材。
 
-```sh
-npm run check
-npm run preview
-```
-
-瀏覽 http://127.0.0.1:8792/ 。
-
-`dist/` 是可直接修改的 HTML/CSS/JavaScript 和素材。`check.mjs` 及 `check-navigation-train.mjs` 驗證題庫、唯一答案、句子互不重複、跳題、分數、拖放交換、標點、讀音與 16 幀素材。
+需要額外建置、匯出或回歸測試時，在 GitHub Actions 的雲端執行環境處理，不在教師電腦重新建立遊戲副本。
 
 ## 素材與讀音來源
 
@@ -51,6 +44,8 @@ npm run preview
 [下載最新離線 HTML](https://github.com/angusQAQ/yi-jiu-games/releases/latest/download/yi-jiu-games-offline.html)
 
 離線檔包含四款遊戲、所有圖片、16 幀動畫、字型及預錄粵語，下載後不需另外的素材資料夾。
+
+如需重新匯出，於 GitHub Actions 的雲端執行環境執行以下指令，並把成果上載到同一儲存庫的 Releases：
 
 ```sh
 npm ci
