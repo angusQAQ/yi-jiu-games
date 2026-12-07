@@ -1,6 +1,8 @@
 # 「一……就……」中文句式遊戲
 
-永久遊戲連結：**https://angusqaq.github.io/yi-jiu-games/**
+GitHub 永久遊戲連結：**https://angusqaq.github.io/yi-jiu-games/**
+
+Surge 預定永久連結：**https://angusqaq-yi-jiu-games.surge.sh/**（待設定 SURGE_TOKEN 並完成首次部署後啟用）。[登入及同步設定教學](docs/surge-setup.md)
 
 香港小學二年級及非華語學生使用的四款電子白板遊戲，支援雙人觸控。完整程式、彩繪素材、16 幀動畫、字型、粵語音檔、題庫、拼音核查及驗證程式均在此專案。
 
@@ -21,7 +23,7 @@
 
 ## 往後修改及自動部署
 
-本 GitHub 儲存庫是唯一的遊戲原始碼及素材來源。依教師最新要求，往後直接透過 GitHub 網頁或 GitHub API 修改遠端檔案，提交到 `main`，不在教師的電腦建立 checkout、下載遊戲素材、啟動預覽伺服器或執行遊戲建置。同步更新相關題庫、圖片和讀音，讓 GitHub Actions 在雲端執行檢查及部署。`.github/workflows/pages.yml` 通過後會自動更新上述固定網址；必須確認部署成功及正式網址正常。保留同一個專案和連結，不另建網站，也不 force-push。
+本 GitHub 儲存庫是唯一的遊戲原始碼及素材來源。依教師最新要求，往後直接透過 GitHub 網頁或 GitHub API 修改遠端檔案，提交到 `main`，不在教師的電腦建立 checkout、下載遊戲素材、啟動預覽伺服器或執行遊戲建置。同步更新相關題庫、圖片和讀音，讓 GitHub Actions 在雲端執行檢查及部署。`.github/workflows/pages.yml` 會建立同一份部署檔案包。設定 SURGE_TOKEN 並啟用 SURGE_ENABLED 後，main 的每次提交會同步觸發 GitHub Pages 和 Surge 的部署及檔案校驗；兩端成功後才回報完成。初次設定步驟見 [Surge 教學](docs/surge-setup.md)。保留同一個專案和連結，不另建網站，也不 force-push。
 
 ## GitHub 雲端檢查
 

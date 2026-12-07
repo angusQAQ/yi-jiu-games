@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      surge:
+        description: Also publish the permanent Surge URL (requires SURGE_TOKEN)
+        type: boolean
+        required: false
+        default: true
 
 permissions:
   contents: read
@@ -24,9 +30,30 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: npm run check
+      - run: node --check scripts/verify-deployment.mjs
+      - name: Prepare one verified bundle for both hosts
+        run: |
+          node --input-type=module <<'NODE'
+          import { cpSync, copyFileSync, mkdirSync, writeFileSync } from 'node:fs';
+          import { join } from 'node:path';
+          const bundle = join(process.env.RUNNER_TEMP, 'game-bundle');
+          mkdirSync(bundle, { recursive: true });
+          cpSync('dist', join(bundle, 'site'), { recursive: true });
+          writeFileSync(join(bundle, 'site', 'deployment.json'), JSON.stringify({
+            commit: process.env.GITHUB_SHA,
+            repository: process.env.GITHUB_REPOSITORY
+          }) + '\n');
+          copyFileSync('scripts/verify-deployment.mjs', join(bundle, 'verify-deployment.mjs'));
+          NODE
+      - uses: actions/upload-artifact@v4
+        with:
+          name: game-bundle
+          path: ${{ runner.temp }}/game-bundle
+          include-hidden-files: true
+          retention-days: 3
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: check
     runs-on: ubuntu-latest
     permissions:
@@ -37,11 +64,59 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-bundle
+          path: bundle
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: dist
-      - name: Deploy games
+          path: bundle/site
+      - name: Deploy games to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Verify the permanent GitHub Pages URL
+        run: node bundle/verify-deployment.mjs
+        env:
+          DEPLOY_URL: https://angusqaq.github.io/yi-jiu-games/
+          DEPLOY_DIR: bundle/site
+          EXPECTED_SHA: ${{ github.sha }}
+
+  surge:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && (vars.SURGE_ENABLED == 'true' || (github.event_name == 'workflow_dispatch' && inputs.surge))
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SURGE_DOMAIN: angusqaq-yi-jiu-games.surge.sh
+    steps:
+      - name: Require the Surge deployment token
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          if [ -z "$SURGE_TOKEN" ]; then
+            echo "::error::Add the SURGE_TOKEN repository secret. See docs/surge-setup.md."
+            exit 1
+          fi
+      - uses: actions/download-artifact@v4
+        with:
+          name: game-bundle
+          path: bundle
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Publish the same bundle to the permanent Surge URL
+        run: npx --yes surge@0.58.1 ./bundle/site "$SURGE_DOMAIN" --force https
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+      - name: Verify the permanent Surge URL
+        run: node bundle/verify-deployment.mjs
+        env:
+          DEPLOY_URL: https://angusqaq-yi-jiu-games.surge.sh/
+          DEPLOY_DIR: bundle/site
+          EXPECTED_SHA: ${{ github.sha }}
