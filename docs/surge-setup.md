@@ -1,9 +1,9 @@
 # Surge 登入及雙網址同步
 
-狀態：雲端流程已準備；Surge 網址須在設定部署 Token 並完成首次部署後才會啟用。
+狀態：已完成登入授權及首次部署。SURGE_TOKEN 已設定，SURGE_ENABLED=true；main 每次提交都會自動部署並核對兩個永久網址。
 
 - GitHub 永久網址：https://angusqaq.github.io/yi-jiu-games/
-- 預定 Surge 永久網址：https://yi-jiu-games.surge.sh/
+- Surge 永久網址：https://yi-jiu-games.surge.sh/
 
 ## 一次性登入
 
