@@ -2,7 +2,7 @@
 
 GitHub 永久遊戲連結：**https://angusqaq.github.io/yi-jiu-games/**
 
-Surge 預定永久連結：**https://angusqaq-yi-jiu-games.surge.sh/**（待設定 SURGE_TOKEN 並完成首次部署後啟用）。[登入及同步設定教學](docs/surge-setup.md)
+Surge 預定永久連結：**https://yi-jiu-games.surge.sh/**（待設定 SURGE_TOKEN 並完成首次部署後啟用）。[登入及同步設定教學](docs/surge-setup.md)
 
 香港小學二年級及非華語學生使用的四款電子白板遊戲，支援雙人觸控。完整程式、彩繪素材、16 幀動畫、字型、粵語音檔、題庫、拼音核查及驗證程式均在此專案。
 

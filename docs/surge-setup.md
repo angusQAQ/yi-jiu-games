@@ -3,7 +3,7 @@
 狀態：雲端流程已準備；Surge 網址須在設定部署 Token 並完成首次部署後才會啟用。
 
 - GitHub 永久網址：https://angusqaq.github.io/yi-jiu-games/
-- 預定 Surge 永久網址：https://angusqaq-yi-jiu-games.surge.sh/
+- 預定 Surge 永久網址：https://yi-jiu-games.surge.sh/
 
 ## 一次性登入
 
@@ -24,7 +24,7 @@ npx --yes surge@0.58.1 verify
 ## 取得此遊戲專用的部署 Token
 
 ```sh
-npx --yes surge@0.58.1 tokens add --domain angusqaq-yi-jiu-games.surge.sh -m "yi-jiu-games GitHub Actions"
+npx --yes surge@0.58.1 tokens add --domain yi-jiu-games.surge.sh -m "yi-jiu-games GitHub Actions"
 ```
 
 將產生的 Token 填入 GitHub 的 Repository secret。密碼和 Token 不需要傳到聊天中。

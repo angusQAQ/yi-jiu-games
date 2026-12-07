@@ -92,7 +92,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      SURGE_DOMAIN: angusqaq-yi-jiu-games.surge.sh
+      SURGE_DOMAIN: yi-jiu-games.surge.sh
     steps:
       - name: Require the Surge deployment token
         env:
@@ -117,6 +117,6 @@ jobs:
       - name: Verify the permanent Surge URL
         run: node bundle/verify-deployment.mjs
         env:
-          DEPLOY_URL: https://angusqaq-yi-jiu-games.surge.sh/
+          DEPLOY_URL: https://yi-jiu-games.surge.sh/
           DEPLOY_DIR: bundle/site
           EXPECTED_SHA: ${{ github.sha }}

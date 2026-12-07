@@ -5,7 +5,7 @@ The teacher explicitly requires all future work on these four games to happen on
 - Canonical repository: https://github.com/angusQAQ/yi-jiu-games
 - Main branch: `main`
 - Fixed GitHub game URL: https://angusqaq.github.io/yi-jiu-games/
-- Fixed Surge game URL: https://angusqaq-yi-jiu-games.surge.sh/ (pending initial authentication and deployment).
+- Fixed Surge game URL: https://yi-jiu-games.surge.sh/ (pending initial authentication and deployment).
 - Surge bootstrap: read docs/surge-setup.md. The repository currently needs SURGE_TOKEN before initial Surge publication; enable the repository variable SURGE_ENABLED=true once that secret exists.
 - Runtime source and assets: `dist/`. This is a buildless application.
 - Offline HTML downloads: GitHub Releases in this same repository.
